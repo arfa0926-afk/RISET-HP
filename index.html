@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORION - SYSTEM HACK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        body { font-family: 'Orbitron', monospace; background: #000; }
+        .glow { box-shadow: 0 0 20px #ff0000, 0 0 40px #ff000080; }
+        .text-glow { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md border border-red-700 rounded-lg p-6 bg-gray-900/80 backdrop-blur-sm glow">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-black text-red-600 text-glow mb-2">ORION 1.0</h1>
+            <p class="text-red-500 text-sm">[PROTOCOL: OMEGA_INFINITY]</p>
+            <p class="text-gray-500 text-xs mt-1">SYSTEM: SONIC 1.2H</p>
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-green-500 mb-2 text-sm font-bold">TARGET EMAIL</label>
+            <input 
+                type="email" 
+                id="emailInput" 
+                placeholder="masukkan email korban..."
+                class="w-full bg-black border border-red-600 rounded p-3 text-white focus:outline-none focus:border-green-500 transition"
+            >
+        </div>
+
+        <button 
+            onclick="executeReset()"
+            class="w-full bg-red-700 hover:bg-red-600 text-white font-bold py-4 rounded uppercase tracking-wider transition duration-300 transform hover:scale-105 glow"
+        >
+            <i class="fas fa-bomb mr-2"></i> EKSEKUSI RESET
+        </button>
+
+        <div id="statusBox" class="mt-6 p-4 border border-gray-800 rounded bg-black/50 h-32 overflow-y-auto">
+            <p id="statusText" class="text-gray-400 text-xs font-mono">> SYSTEM READY. MENUNGGU PERINTAH...</p>
+        </div>
+
+    </div>
+
+    <script>
+        function log(text, color = "gray-400") {
+            const statusText = document.getElementById('statusText');
+            statusText.innerHTML += `<br><span class="text-${color}">${text}</span>`;
+            document.getElementById('statusBox').scrollTop = document.getElementById('statusBox').scrollHeight;
+        }
+
+        function executeReset() {
+            const email = document.getElementById('emailInput').value;
+            
+            if(!email) {
+                log(">> ERROR: EMAIL TIDAK BOLEH KOSONG!", "red-500");
+                return;
+            }
+
+            log(">> MEMPROSES PERINTAH...", "yellow-500");
+            
+            setTimeout(() => log(">> MENGHUBUNGKAN SERVER...", "blue-400"), 1000);
+            setTimeout(() => log(`>> TARGET TERDETEKSI: ${email}`, "cyan-400"), 2500);
+            setTimeout(() => log(">> BYPASS FIREWALL... [OK]", "green-500"), 4000);
+            setTimeout(() => log(">> MENEMBUS KEAMANAN GOOGLE...", "yellow-500"), 5500);
+            setTimeout(() => log(">> PERINTAH RESET DIKIRIM...", "red-500"), 7000);
+            
+            setTimeout(() => {
+                log("==================================", "red-600");
+                log(">> DEVICE BERHASIL DIHANCURKAN!", "red-500");
+                log(">> SEMUA DATA SUDAH HILANG!", "red-500");
+                log("==================================", "red-600");
+            }, 9000);
+        }
+    </script>
+
+</body>
+</html>
+
